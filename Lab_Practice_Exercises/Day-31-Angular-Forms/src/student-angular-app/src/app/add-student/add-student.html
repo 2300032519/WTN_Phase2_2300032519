@@ -1,0 +1,22 @@
+<h2>Student Registration (Template-Driven)</h2>
+<form #f="ngForm" (ngSubmit)="save(f)" novalidate>
+  <p><label>Name <input name="studentName" [(ngModel)]="student.studentName" #n="ngModel" required minlength="3" pattern="[A-Za-z ]+"></label>
+    @if (n.touched && n.invalid) {
+      <small class="err">@if (n.hasError('required')) { Name is required } @else if (n.hasError('minlength')) { At least 3 characters } @else { Letters and spaces only }</small>
+    }</p>
+  <p><label>Department
+      <select name="department" [(ngModel)]="student.department" #d="ngModel" required>
+        <option value="">Select</option><option>CSE</option><option>ECE</option><option>IT</option>
+      </select></label>
+    @if (d.touched && d.invalid) { <small class="err">Department is required</small> }</p>
+  <p><label>Email <input type="email" name="email" [(ngModel)]="student.email" #e="ngModel" required email></label>
+    @if (e.touched && e.invalid) {
+      <small class="err">@if (e.hasError('required')) { Email is required } @else { Enter a valid email }</small>
+    }</p>
+  <p><label>Marks <input type="number" name="marks" [(ngModel)]="student.marks" #m="ngModel" required min="0" max="100"></label>
+    @if (m.touched && m.invalid) {
+      <small class="err">@if (m.hasError('required')) { Marks are required } @else { Marks must be 0 to 100 }</small>
+    }</p>
+  <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button>
+  <p role="alert" class="err">{{ error() }}</p>
+</form>

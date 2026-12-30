@@ -1,0 +1,459 @@
+{
+  "info": {
+    "name": "Capstone Day 38",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 No token (401)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/students",
+        "header": []
+      }
+    },
+    {
+      "name": "2 Admin login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin\", \"password\": \"admin123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Create student (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/students",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\": \"Arjun\", \"department\": \"CSE\", \"email\": \"arjun@example.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('sid', pm.response.json().studentId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Create course (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseCode\": \"CS201\", \"courseName\": \"Spring\", \"credits\": 4}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('cid', pm.response.json().courseId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Register student user (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/auth/register",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"arjun\", \"password\": \"arjun123\", \"role\": \"STUDENT\", \"studentId\": \"{{sid}}\"}"
+        }
+      }
+    },
+    {
+      "name": "6 Faculty login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"faculty\", \"password\": \"faculty123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('faculty', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 Faculty adds marks (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/marks",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{faculty}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"courseId\": \"{{cid}}\", \"score\": 88}"
+        }
+      }
+    },
+    {
+      "name": "8 Unknown student (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/marks",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{faculty}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": 9999, \"courseId\": \"{{cid}}\", \"score\": 50}"
+        }
+      }
+    },
+    {
+      "name": "9 Faculty adds course (403)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{faculty}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseCode\": \"X1\", \"courseName\": \"X\", \"credits\": 2}"
+        }
+      }
+    },
+    {
+      "name": "10 Student login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8096/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"arjun\", \"password\": \"arjun123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('student', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Student own marks (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/marks/student/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "12 Student lists everyone (403)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/students",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "13 Notifications (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/marks/notifications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "14 Get student (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/students/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "15 Update student (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8096/students/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Arjun K\",\"department\":\"CSE\",\"email\":\"arjun@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "16 Get course (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/courses/{{cid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "17 Update course (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8096/courses/{{cid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseCode\":\"CS201\",\"courseName\":\"Spring Boot\",\"credits\":4}"
+        }
+      }
+    },
+    {
+      "name": "18 List courses (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/courses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "19 List marks (200), sets mid",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/marks",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('mid', pm.response.json().find(m => m.studentId == pm.collectionVariables.get('sid')).markId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Get marks (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8096/marks/{{mid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "21 Update marks (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8096/marks/{{mid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{sid}},\"courseId\":{{cid}},\"score\":91}"
+        }
+      }
+    },
+    {
+      "name": "22 Delete marks (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8096/marks/{{mid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "23 Delete course (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8096/courses/{{cid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "24 Delete student (204 or 409)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8096/students/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ]
+}

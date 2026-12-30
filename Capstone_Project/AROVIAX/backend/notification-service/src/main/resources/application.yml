@@ -1,0 +1,9 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: notification-service
+  config:
+    import: classpath:common.yml
+  datasource:
+    url: jdbc:mysql://localhost:3306/aroviax_notification?createDatabaseIfNotExist=true

@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "Capstone Day 34",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "student-service",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8081/students",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentName\": \"Meena\", \"department\": \"CSE\", \"email\": \"meena@example.com\"}"
+            }
+          }
+        },
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/students",
+            "header": []
+          }
+        },
+        {
+          "name": "Get by id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/students/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8081/students/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentName\": \"Meena\", \"department\": \"CSE\", \"email\": \"meena@example.com\"}"
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/students/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "course-service",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/courses",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courseCode\": \"CS101\", \"courseName\": \"Java\", \"credits\": 4}"
+            }
+          }
+        },
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/courses",
+            "header": []
+          }
+        },
+        {
+          "name": "Get by id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/courses/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8082/courses/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courseCode\": \"CS101\", \"courseName\": \"Java\", \"credits\": 4}"
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/courses/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "marks-service",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8083/marks",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": 1, \"courseId\": 1, \"score\": 85}"
+            }
+          }
+        },
+        {
+          "name": "List",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/marks",
+            "header": []
+          }
+        },
+        {
+          "name": "Get by id",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/marks/1",
+            "header": []
+          }
+        },
+        {
+          "name": "By student",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/marks/student/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:8083/marks/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": 1, \"courseId\": 1, \"score\": 85}"
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8083/marks/1",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}

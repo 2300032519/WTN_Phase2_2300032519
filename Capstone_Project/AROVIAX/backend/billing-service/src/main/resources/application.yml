@@ -1,0 +1,9 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: billing-service
+  config:
+    import: classpath:common.yml
+  datasource:
+    url: jdbc:mysql://localhost:3306/aroviax_billing?createDatabaseIfNotExist=true

@@ -1,0 +1,9 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: appointment-service
+  config:
+    import: classpath:common.yml
+  datasource:
+    url: jdbc:mysql://localhost:3306/aroviax_appointment?createDatabaseIfNotExist=true

@@ -1,0 +1,11 @@
+<h2>Student Registration (Reactive)</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <p><label>Name <input formControlName="studentName"></label> <small class="err">{{ message('studentName') }}</small></p>
+  <p><label>Department
+      <select formControlName="department"><option value="">Select</option><option>CSE</option><option>ECE</option><option>IT</option></select></label>
+    <small class="err">{{ message('department') }}</small></p>
+  <p><label>Email <input type="email" formControlName="email"></label> <small class="err">{{ message('email') }}</small></p>
+  <p><label>Marks <input type="number" formControlName="marks"></label> <small class="err">{{ message('marks') }}</small></p>
+  <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button>
+  <p role="alert" class="err">{{ error() }}</p>
+</form>
